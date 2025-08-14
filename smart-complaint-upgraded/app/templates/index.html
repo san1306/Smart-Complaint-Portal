@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 text-center">
+    <h2>Welcome to Smart Complaint Portal</h2>
+    <p>Sign up or login to submit and track complaints.</p>
+    <a class="btn btn-primary" href="{{ url_for('main.signup') }}">Get Started</a>
+  </div>
+</div>
+{% endblock %}

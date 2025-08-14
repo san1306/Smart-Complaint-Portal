@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="alert alert-success">
+  Complaint submitted successfully. ID: <strong>{{ comp.id }}</strong>. A confirmation email has been sent.
+</div>
+<p><a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Go to Dashboard</a></p>
+{% endblock %}

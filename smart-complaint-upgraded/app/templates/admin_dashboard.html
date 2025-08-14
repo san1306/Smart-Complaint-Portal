@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h3>Admin Dashboard</h3>
+  <div><a class="btn btn-outline-secondary" href="{{ url_for('main.admin_logout') }}">Logout</a></div>
+</div>
+<div class="my-3">
+  <strong>Total complaints:</strong> {{ total }}<br>
+  <strong>Avg resolution time (sec):</strong> {{ avg_res if avg_res else 'N/A' }}
+</div>
+<h5>Complaints by Category</h5>
+<ul>
+  {% for c,n in by_cat %}
+  <li>{{ c }} - {{ n }}</li>
+  {% endfor %}
+</ul>
+<h4 class="mt-4">All complaints</h4>
+<table class="table">
+  <thead><tr><th>ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for c in complaints %}
+    <tr {% if c.priority=='High' %}style="background:#ffe6e6"{% endif %}>
+      <td>{{ c.id }}</td>
+      <td>{{ c.title }}</td>
+      <td>{{ c.category }}</td>
+      <td>{{ c.priority }}</td>
+      <td>{{ c.status }}</td>
+      <td>
+        <form method="post" action="{{ url_for('main.update_status', c_id=c.id) }}" class="d-flex">
+          <select name="status" class="form-select form-select-sm me-2">
+            <option {% if c.status=='Open' %}selected{% endif %}>Open</option>
+            <option {% if c.status=='In Progress' %}selected{% endif %}>In Progress</option>
+            <option {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option>
+          </select>
+          <button class="btn btn-sm btn-success">Update</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
